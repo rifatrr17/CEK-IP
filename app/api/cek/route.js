@@ -36,6 +36,19 @@ async function hitung(kunci, ttl, tambah) {
   return n;
 }
 
+// "Delvis, [Nabila], Dio" -> [{n:"Delvis",cocok:false}, ...]
+function namaTampil(mentah, kata) {
+  const bagian = String(mentah || "").split(/[\n\r,;\/&]+/);
+  const hasil = [];
+  for (const b of bagian) {
+    const n = b.replace(/[\[\]]/g, "").replace(/\s+/g, " ").trim();
+    if (!n || n.charAt(0) === "#") continue;
+    const tok = normNama(n).split(" ");
+    hasil.push({ n, cocok: kata.every((k) => tok.indexOf(k) >= 0) });
+  }
+  return hasil;
+}
+
 export async function POST(req) {
   const ip = (req.headers.get("x-forwarded-for") || "x").split(",")[0].trim();
   const kunciUmum = "pm:u:" + ip + ":" + jendela(60);
@@ -76,17 +89,17 @@ export async function POST(req) {
   try {
     const sql = getSql();
     const r = await sql`
-      select pemeriksa_list, entitas, ppjk, jenis_container, jumlah, negara,
-             lokasi, synced_at
+      select pemeriksa, pemeriksa_flat, entitas, ppjk, jenis_container, jumlah,
+             negara, lokasi, synced_at
       from pibk_pemeriksa
       where pemeriksa_flat like ${"%" + kata[0] + "%"}
       order by entitas
       limit 500`;
 
     const cocok = r.filter((x) => {
-      const daftar = Array.isArray(x.pemeriksa_list) ? x.pemeriksa_list : [];
+      const daftar = String(x.pemeriksa_flat || "").split("|");
       return daftar.some((nm) => {
-        const tok = String(nm).split(" ");
+        const tok = nm.split(" ");
         return kata.every((k) => tok.indexOf(k) >= 0);
       });
     });
@@ -101,6 +114,7 @@ export async function POST(req) {
       const w = new Date(x.synced_at).toISOString();
       if (w > terbaru) terbaru = w;
       return {
+        pemeriksa: namaTampil(x.pemeriksa, kata),
         entitas: x.entitas,
         ppjk: x.ppjk,
         container: x.jenis_container,
