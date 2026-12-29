@@ -175,6 +175,20 @@ export default function Halaman() {
                   </div>
                   <div className="dok-isi">
                     <div className="item">
+                      <div className="label">Pemeriksa</div>
+                      <div className="chips">
+                        {d.pemeriksa && d.pemeriksa.length > 0 ? (
+                          d.pemeriksa.map((p, j) => (
+                            <span key={j} className={"chip" + (p.cocok ? " aku" : "")}>
+                              {p.n}
+                            </span>
+                          ))
+                        ) : (
+                          <span className="nilai">-</span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="item">
                       <div className="label">PPJK</div>
                       <div className="nilai">{d.ppjk || "-"}</div>
                     </div>
