@@ -1,16 +1,82 @@
-/* ===== Chip nama pemeriksa ===== */
-.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
-.chip {
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 0.2rem 0.7rem;
-  border-radius: 999px;
-  background: #e9eefb;
-  border: 1px solid var(--garis);
+:root {
+  --navy: #0b1f4b;
+  --navy-2: #16306e;
+  --navy-3: #2a4590;
+  --kuning: #ffe8a3;
+  --kuning-muda: #fff6d9;
+  --kuning-tua: #f2c94c;
+  --putih: #ffffff;
+  --latar: #f5f7fb;
+  --garis: #dce3f0;
+  --redup: #5b6b8c;
+  --merah: #b42318;
+  --merah-muda: #fdecea;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--latar);
   color: var(--navy);
+  line-height: 1.55;
 }
-.chip.aku {
+h1 { color: var(--navy); letter-spacing: -0.02em; line-height: 1.15; }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #fff;
+  padding: 2rem 1.25rem 6.5rem;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -70px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: var(--kuning);
+  opacity: 0.14;
+}
+.hero-isi { position: relative; z-index: 1; max-width: 42rem; margin: 0 auto; }
+.merek { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 700; font-size: 0.95rem; }
+.logo {
+  width: 38px; height: 38px; border-radius: 11px;
+  background: var(--kuning); color: var(--navy);
+  display: grid; place-items: center;
+}
+.hero h1 { color: #fff; font-size: clamp(1.7rem, 6vw, 2.5rem); margin: 1.6rem 0 0.7rem; }
+.hero p { color: #c9d4f0; margin: 0; max-width: 34rem; }
+
+.utama {
+  position: relative;
+  max-width: 42rem;
+  margin: -4.5rem auto 0;
+  padding: 0 1.25rem 3rem;
+}
+
+.peringatan {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--kuning);
+  border: 1px solid var(--kuning-tua);
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+  margin: 0 0 0.7rem;
+}
+.peringatan-ikon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
   background: var(--navy);
-  border-color: var(--navy);
   color: var(--kuning);
+  display: grid;
+  place-items: center;
 }
+.peringatan-judul { display: block; font-weight: 700; font-size: 0.82rem; line-height: 1.25; }
+.peringatan-sub
